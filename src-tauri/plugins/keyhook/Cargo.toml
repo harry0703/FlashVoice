@@ -38,5 +38,5 @@ windows = { version = "0.52", features = [
 [target.'cfg(target_os = "macos")'.dependencies]
 core-graphics = "0.23"
 core-foundation = "0.9"
-cocoa = "0.25"
+cocoa = "0.26"
 objc = "0.2"
