@@ -1,0 +1,8 @@
+[default]
+    description = "Default permissions for the plugin"
+    permissions = [
+        "allow-get-app-info",
+        "allow-get-update-request-headers",
+        "allow-download-file",
+        "allow-play-sound-effect",
+    ]

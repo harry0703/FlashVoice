@@ -1,0 +1,9 @@
+# Windows test executables do not pass through tauri-build's application resource generation, so embed
+# the Common Controls v6 dependency explicitly to resolve TaskDialogIndirect when each process starts.
+[target.x86_64-pc-windows-msvc]
+    rustflags = [
+        "-C",
+        "link-arg=/MANIFEST:EMBED",
+        "-C",
+        "link-arg=/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'",
+    ]

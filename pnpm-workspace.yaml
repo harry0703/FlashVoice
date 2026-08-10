@@ -1,0 +1,15 @@
+packages:
+  - .
+
+# pnpm 11 reads workspace-wide install policy from this file. Keeping it here prevents package.json settings
+# from being ignored. Overrides pin versions that contain reviewed security fixes.
+overrides:
+  defu: 6.1.5
+  nanoid@<3.3.17: 3.3.17
+  postcss: 8.5.23
+
+allowBuilds:
+  '@swc/core': true
+  electron: true
+  esbuild: true
+  vue-demi: true

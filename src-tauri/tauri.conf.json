@@ -1,0 +1,116 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "version": "1.4.5",
+  "productName": "FlashVoice",
+  "mainBinaryName": "FlashVoice",
+  "identifier": "com.flashvoices",
+  "build": {
+    "beforeDevCommand": "pnpm vite:dev",
+    "devUrl": "http://localhost:1422",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost blob: data:; media-src 'self' asset: http://asset.localhost blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$TEMP/*",
+          "$TEMP/**",
+          "$APPDATA/*",
+          "$APPDATA/**",
+          "$APPLOCALDATA/*",
+          "$APPLOCALDATA/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "https://github.com/harry0703",
+    "homepage": "https://flashvoices.com",
+    "copyright": "Copyright © 2026 flashvoices.com",
+    "license": "Apache-2.0",
+    "category": "Productivity",
+    "shortDescription": "Local-first desktop dictation with on-device speech recognition.",
+    "longDescription": "FlashVoice is a local-first dictation application for macOS and Windows with on-device SenseVoice speech recognition, audio and video file transcription, custom vocabulary, transcription history, and optional AI-assisted proofreading.",
+    "createUpdaterArtifacts": false,
+    "targets": "all",
+    "licenseFile": "../LICENSE",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "14.2",
+      "entitlements": "./Entitlements.plist",
+      "dmg": {
+        "background": "assets/installer_background.jpg",
+        "windowSize": {
+          "width": 600,
+          "height": 400
+        },
+        "appPosition": {
+          "x": 140,
+          "y": 180
+        },
+        "applicationFolderPosition": {
+          "x": 460,
+          "y": 180
+        }
+      }
+    },
+    "windows": {
+      "nsis": {
+        "displayLanguageSelector": false,
+        "headerImage": "icons/nsis/installer-header.bmp",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "nsis/installer-hooks.nsh",
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "French",
+          "German",
+          "Italian",
+          "Swedish",
+          "Dutch",
+          "SpanishInternational",
+          "Portuguese",
+          "PortugueseBR",
+          "Norwegian",
+          "Turkish",
+          "Japanese",
+          "SimpChinese",
+          "TradChinese",
+          "Korean",
+          "Russian"
+        ],
+        "sidebarImage": "icons/nsis/installer-sidebar.bmp",
+        "uninstallerHeaderImage": "icons/nsis/installer-header.bmp",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "flashvoices"
+        ]
+      }
+    },
+    "updater": {
+      "active": true,
+      "endpoints": [
+        "https://flashvoices.com/api/updates/latest?target={{target}}&arch={{arch}}&current_version={{current_version}}"
+      ],
+      "dialog": true,
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc5OUUxQkI2MTVFQTQ4MUEKUldRYVNPb1Z0aHVlZWZDM0VyMTU2NEN0SUpSOEhiQjJSaURDYjYvd2xqcGVLLytFZGdLTnVzdXQK"
+    }
+  }
+}

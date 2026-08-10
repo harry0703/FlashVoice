@@ -1,0 +1,34 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": [
+    "env.d.ts",
+    "interface-extensions.d.ts",
+    "components.d.ts",
+    "auto-imports.d.ts",
+    "src/**/*",
+    "src/**/*.vue",
+    "src/types/*.d.ts",
+    "src-tauri/plugins/*/js/*",
+    "src-tauri/plugins/*/js/**/*",
+    "src-tauri/plugins/*/guest-js/**/*"
+  ],
+  "exclude": ["src/**/__tests__/*"],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["node"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@tauri-plugins/*": ["./src-tauri/plugins/*/js"],
+      "@tauri-listener": ["./src-tauri/plugins/listener/js"],
+      "@tauri-windows": ["./src-tauri/plugins/windows/js"],
+      "@tauri-misc": ["./src-tauri/plugins/misc/js"],
+      "@tauri-permissions": ["./src-tauri/plugins/permissions/js"],
+      "@tauri-keyhook": ["./src-tauri/plugins/keyhook/js"],
+      "@tauri-textinject": ["./src-tauri/plugins/textinject/js"],
+      "@tauri-transcriber": ["./src-tauri/plugins/transcriber/js"],
+      "@tauri-trayv2": ["./src-tauri/plugins/trayv2/js"]
+    }
+  }
+}

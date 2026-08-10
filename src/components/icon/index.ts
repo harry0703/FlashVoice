@@ -1,0 +1,12 @@
+export { default as WxIconLogo } from './wx-icon-logo.vue';
+export { default as WXProviderOpenAI } from './wx-provider-openai.vue';
+export { default as WxProviderMicrosoft } from './wx-provider-microsoft.vue';
+export { default as WxProviderClaude } from './wx-provider-claude.vue';
+export { default as WxProviderMoonshot } from './wx-provider-moonshot.vue';
+export { default as WxProviderOllama } from './wx-provider-ollama.vue';
+export { default as WxProviderGoogle } from './wx-provider-google.vue';
+export { default as WxProviderBaidu } from './wx-provider-baidu.vue';
+export { default as WxProviderDeepSeek } from './wx-provider-deepseek.vue';
+export { default as WxProviderAlibaba } from './wx-provider-alibaba.vue';
+export { default as WxProviderGemini } from './wx-provider-gemini.vue';
+export { default as WxProviderOpenRouter } from './wx-provider-openrouter.vue';

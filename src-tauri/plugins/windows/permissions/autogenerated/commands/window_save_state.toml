@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-window-save-state"
+description = "Enables the window_save_state command without any pre-configured scope."
+commands.allow = ["window_save_state"]
+
+[[permission]]
+identifier = "deny-window-save-state"
+description = "Denies the window_save_state command without any pre-configured scope."
+commands.deny = ["window_save_state"]

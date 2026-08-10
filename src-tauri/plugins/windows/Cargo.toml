@@ -1,0 +1,36 @@
+[package]
+    name        = "tauri-plugin-windows"
+    version     = "0.1.0"
+    authors.workspace = true
+    edition.workspace = true
+    license.workspace = true
+    repository.workspace = true
+    rust-version.workspace = true
+    exclude     = ["/js", "/node_modules"]
+    links       = "tauri-plugin-windows"
+    description = "Cross-platform window management for FlashVoice"
+
+[build-dependencies]
+    tauri-plugin = {workspace = true, features = ["build"]}
+
+[dev-dependencies]
+    specta-typescript = {workspace = true}
+
+[target.'cfg(target_os = "macos")'.dependencies]
+    tauri-nspanel = {workspace = true}
+
+[dependencies]
+    flashvoice-utils = {workspace = true}
+    serde  = {workspace = true}
+    specta = {workspace = true}
+    strum  = {workspace = true, features = ["derive"]}
+    uuid   = {workspace = true, features = ["v4"]}
+    tokio  = {workspace = true}
+
+    tauri        = {workspace = true, features = ["test", "macos-private-api"]}
+    tauri-specta = {workspace = true, features = ["derive", "typescript"]}
+
+    tauri-plugin-window-state = {workspace = true}
+
+    thiserror = {workspace = true}
+    tracing   = {workspace = true}

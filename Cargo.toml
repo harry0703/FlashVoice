@@ -1,0 +1,136 @@
+[profile.dev]
+codegen-units = 16
+debug = true
+incremental = true
+opt-level = 0
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 3
+
+[profile.release]
+codegen-units = 4
+incremental = true
+lto = "thin"
+opt-level = 3
+panic = "abort"
+strip = true
+
+[profile.fast]
+codegen-units = 16
+debug = false
+incremental = true
+inherits = "release"
+lto = false
+opt-level = 1
+strip = true
+
+[workspace]
+members = [
+    "src-tauri",
+    "src-tauri/crates/audio",
+    "src-tauri/crates/stt-assets",
+    "src-tauri/crates/tcc",
+    "src-tauri/crates/tracing-config",
+    "src-tauri/crates/utils",
+    "src-tauri/plugins/keyhook",
+    "src-tauri/plugins/listener",
+    "src-tauri/plugins/misc",
+    "src-tauri/plugins/permissions",
+    "src-tauri/plugins/textinject",
+    "src-tauri/plugins/transcriber",
+    "src-tauri/plugins/trayv2",
+    "src-tauri/plugins/windows",
+]
+resolver = "2"
+
+[workspace.package]
+authors = ["harry0703 <harry0703@hotmail.com>"]
+edition = "2021"
+homepage = "https://flashvoices.com"
+license = "Apache-2.0"
+repository = "https://github.com/harry0703/FlashVoice"
+rust-version = "1.88.0"
+
+[workspace.dependencies]
+flashvoice-audio = {path = "src-tauri/crates/audio"}
+flashvoice-stt-assets = {path = "src-tauri/crates/stt-assets"}
+flashvoice-tracing-config = {path = "src-tauri/crates/tracing-config"}
+flashvoice-utils = {path = "src-tauri/crates/utils"}
+
+tauri = "2"
+tauri-build = "2"
+tauri-plugin = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-deep-link = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-http = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-os = "2"
+tauri-plugin-persisted-scope = {version = "2", features = ["protocol-asset"]}
+tauri-plugin-prevent-default = {version = "2.1", features = ["unstable-windows"]}
+tauri-plugin-process = "2"
+tauri-plugin-single-instance = {version = "2", features = ["deep-link"]}
+tauri-plugin-store = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-window-state = "2"
+# Pin Git dependencies to reviewed commits so moving upstream branches cannot change builds for the same lockfile.
+tauri-nspanel = {git = "https://github.com/ahkohd/tauri-nspanel", rev = "18ffb9a201fbf6fedfaa382fd4b92315ea30ab1a"}
+
+tauri-plugin-keyhook = {path = "src-tauri/plugins/keyhook"}
+tauri-plugin-listener = {path = "src-tauri/plugins/listener"}
+tauri-plugin-misc = {path = "src-tauri/plugins/misc"}
+tauri-plugin-permissions = {path = "src-tauri/plugins/permissions"}
+tauri-plugin-textinject = {path = "src-tauri/plugins/textinject"}
+tauri-plugin-transcriber = {path = "src-tauri/plugins/transcriber"}
+tauri-plugin-trayv2 = {path = "src-tauri/plugins/trayv2"}
+tauri-plugin-windows = {path = "src-tauri/plugins/windows"}
+
+anyhow = "1"
+bytes = "1.10.1"
+chrono = "0.4.41"
+codes-iso-639 = "0.1.5"
+dirs = "6.0.0"
+futures-util = "0.3.31"
+hound = "3.5.1"
+indoc = "2"
+lazy_static = "1.5.0"
+regex = "1.11.1"
+reqwest = "0.12"
+schemars = "0.8.22"
+serde = "1"
+serde_bytes = "0.11.17"
+serde_json = "1"
+sha2 = "0.10"
+serial_test = "3"
+statig = "0.3.0"
+strum = "0.26"
+sysinfo = {version = "0.33.1", features = ["apple-app-store"]}
+thiserror = "2"
+tokio = "1"
+tokio-stream = "0.1.17"
+tracing = "0.1.41"
+tracing-appender = "0.2"
+tracing-subscriber = "0.3.19"
+url = "2"
+uuid = "1"
+
+specta = "2.0.0-rc.22"
+specta-typescript = "0.0.9"
+tauri-specta = {version = "2.0.0-rc.21", features = ["derive", "typescript"]}
+
+cidre = {git = "https://github.com/yury/cidre", rev = "c5b0022"}
+cpal = "0.15.3"
+rodio = "0.20.1"
+
+objc2 = "0.6"
+objc2-foundation = "0.3"
+
+# Both platforms use Sherpa/SenseVoice ONNX. Disable default features and select static linking explicitly.
+sherpa-rs = {version = "0.6.8", default-features = false}
+
+[patch.crates-io]
+cpal = {git = "https://github.com/RustAudio/cpal", rev = "51c3b43"}

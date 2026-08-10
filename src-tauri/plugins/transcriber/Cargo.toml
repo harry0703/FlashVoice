@@ -1,0 +1,44 @@
+[package]
+    name        = "tauri-plugin-transcriber"
+    version     = "0.1.0"
+    authors.workspace = true
+    description = "Audio and video file transcription for FlashVoice"
+    edition.workspace = true
+    license.workspace = true
+    repository.workspace = true
+    rust-version.workspace = true
+    links       = "tauri-plugin-transcriber"
+
+[dependencies]
+    tauri        = {workspace = true, features = ["specta", "test"]}
+    specta       = {workspace = true}
+    tauri-specta = {workspace = true, features = ["derive", "typescript"]}
+    tauri-plugin-fs = {workspace = true}
+    flashvoice-utils = {workspace = true}
+
+    serde      = {workspace = true}
+    serde_json = {workspace = true}
+    thiserror  = {workspace = true}
+    anyhow     = {workspace = true}
+    tokio      = {workspace = true, features = ["rt-multi-thread", "macros", "fs"]}
+    tracing    = {workspace = true}
+    uuid       = {workspace = true}
+    dashmap    = "5.5.3"
+
+    # Audio processing
+    hound  = {workspace = true}
+    rodio  = {workspace = true, features = ["wav", "mp3"]}
+    rubato = "0.15"
+
+    symphonia = {version = "0.5", features = ["isomp4", "aac", "mp3", "ogg", "flac"]}
+
+    sherpa-rs = {workspace = true}
+
+    flashvoice-stt-assets = {workspace = true}
+
+[build-dependencies]
+    tauri-plugin = {workspace = true, features = ["build"]}
+
+[dev-dependencies]
+    specta-typescript = {workspace = true}
+    tempfile          = "3"

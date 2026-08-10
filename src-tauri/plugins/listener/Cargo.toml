@@ -1,0 +1,54 @@
+[package]
+    authors.workspace = true
+    description = "Real-time audio capture and SenseVoice dictation for FlashVoice"
+    edition.workspace = true
+    license.workspace = true
+    repository.workspace = true
+    rust-version.workspace = true
+    exclude     = ["/js", "/node_modules"]
+    links       = "tauri-plugin-listener"
+    name        = "tauri-plugin-listener"
+    version     = "0.1.0"
+
+[build-dependencies]
+    tauri-plugin = {workspace = true, features = ["build"]}
+
+[dev-dependencies]
+    rodio              = {workspace = true, features = ["wav"]}
+    serde_json         = {workspace = true}
+    specta-typescript  = {workspace = true}
+    tracing-subscriber = {workspace = true}
+    uuid               = {workspace = true}
+
+[dependencies]
+flashvoice-audio = {workspace = true}
+flashvoice-utils = {workspace = true}
+
+    sherpa-rs = {workspace = true}
+
+    flashvoice-stt-assets = {workspace = true}
+
+    tauri = {workspace = true, features = ["specta", "test"]}
+
+    specta       = {workspace = true}
+    tauri-specta = {workspace = true, features = ["derive", "typescript"]}
+
+    bytes         = {workspace = true}
+    chrono        = {workspace = true}
+    codes-iso-639 = {workspace = true}
+    serde         = {workspace = true}
+    serde_json    = {workspace = true}
+    strum         = {workspace = true, features = ["derive"]}
+    thiserror     = {workspace = true}
+    url           = {workspace = true}
+
+    futures-util = {workspace = true}
+    tokio        = {workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"]}
+    tracing      = {workspace = true}
+
+    hound   = {workspace = true}
+    statig  = {workspace = true, features = ["async"]}
+    sysinfo = {workspace = true, features = ["apple-app-store"]}
+
+    serde_bytes = {workspace = true}
+    schemars    = {workspace = true}

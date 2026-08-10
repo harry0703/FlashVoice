@@ -1,0 +1,67 @@
+# cargo-deny validates Rust advisories, licenses, and dependency sources in one policy.
+# This file contains only the exceptions FlashVoice currently needs. Explain any broader allowance during review
+# instead of expanding the allowlist merely to make CI pass.
+
+[graph]
+all-features = true
+targets = [
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+]
+
+[advisories]
+# An unmaintained transitive dependency may not be replaceable here; the same advisory still blocks direct dependencies.
+unmaintained = "workspace"
+ignore = []
+
+[licenses]
+confidence-threshold = 0.8
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "ISC",
+  "MIT",
+  "MIT-0",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Zlib",
+]
+
+# The upstream cidre repository includes a standard MIT license, but this revision omits it from two crate manifests.
+# Bind the actual license text here so any content change fails the hash check and requires another review.
+[[licenses.clarify]]
+crate = "cidre"
+expression = "MIT"
+license-files = [{ path = "../LICENSE.txt", hash = 0x082ced6f }]
+
+[[licenses.clarify]]
+crate = "cidre-macros"
+expression = "MIT"
+license-files = [{ path = "../LICENSE.txt", hash = 0x082ced6f }]
+
+# tauri-nspanel also omits manifest metadata, while the pinned revision provides both MIT and Apache-2.0 licenses.
+[[licenses.clarify]]
+crate = "tauri-nspanel"
+expression = "MIT OR Apache-2.0"
+license-files = [
+  { path = "LICENSE_MIT", hash = 0x3dceb973 },
+  { path = "LICENSE_APACHE-2.0", hash = 0x7b466be4 },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# Every Git dependency is pinned in Cargo.toml; allow only upstream repositories used by the current build.
+allow-git = [
+  "https://github.com/Brendonovich/swift-rs",
+  "https://github.com/RustAudio/cpal",
+  "https://github.com/ahkohd/tauri-nspanel",
+  "https://github.com/yury/cidre",
+]

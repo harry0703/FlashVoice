@@ -1,0 +1,3 @@
+[default]
+    description = "Default permissions for the trayv2 plugin"
+    permissions = ["allow-ping", "allow-set-locale", "allow-get-locale"]

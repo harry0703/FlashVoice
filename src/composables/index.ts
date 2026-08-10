@@ -1,0 +1,1 @@
+export { useSmartScroll } from './useSmartScroll';

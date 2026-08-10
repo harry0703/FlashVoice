@@ -1,0 +1,41 @@
+# Rust backend
+src-tauri/
+
+# Third-party UI components
+src/components/ui/
+
+# Build output
+dist/
+build/
+target/
+
+# Dependencies
+node_modules/
+
+# Generated files
+*.generated.*
+bindings/
+
+# Configuration files
+*.config.js
+*.config.ts
+vite.config.*
+tailwind.config.*
+
+# Lockfiles
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Log files
+*.log
+
+# Temporary files
+.temp/
+.cache/
+
+.github
+
+components.d.ts
+auto-imports.d.ts
+env.d.ts

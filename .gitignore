@@ -1,0 +1,38 @@
+# Dependencies and generated frontend files
+/node_modules/
+/dist/
+*.tsbuildinfo
+.eslintcache
+
+# Local environment and workspace files
+/.local/
+.env
+.env.*
+!.env.example
+*.local
+/docs/
+/LOCAL_NOTES.md
+
+# Logs and temporary files
+*.log
+/logs/
+
+# Rust build output and nested lockfiles
+/target/
+**/Cargo.lock
+!/Cargo.lock
+
+# Private signing material
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Editor and operating-system files
+/.idea/
+/.cursor/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

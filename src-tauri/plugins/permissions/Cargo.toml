@@ -1,0 +1,29 @@
+[package]
+name = "tauri-plugin-permissions"
+version = "0.1.0"
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+exclude = ["/js", "/node_modules"]
+links = "tauri-plugin-permissions"
+description = "Unified macOS permissions management plugin for FlashVoice"
+
+[build-dependencies]
+tauri-plugin = { workspace = true, features = ["build"] }
+
+[dev-dependencies]
+specta-typescript = { workspace = true }
+flashvoice-utils = { workspace = true }
+
+[dependencies]
+tauri = { workspace = true, features = ["test"] }
+tauri-specta = { workspace = true, features = ["derive", "typescript"] }
+specta = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tcc = { path = "../../crates/tcc" }

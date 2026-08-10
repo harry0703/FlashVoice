@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.app.json",
+  "include": [
+    "tests/unit/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "src-tauri/plugins/*/js/*",
+    "src-tauri/plugins/*/js/**/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
+    "types": ["node"]
+  }
+}

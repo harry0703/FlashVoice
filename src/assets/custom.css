@@ -1,0 +1,75 @@
+/*
+ * Application-specific styles.
+ * The shadcn-vue CLI does not overwrite this file.
+ */
+
+@layer utilities {
+}
+
+@layer components {
+}
+
+@layer base {
+  html {
+    font-size: 16px !important;
+  }
+  * {
+    @apply select-none;
+  }
+  a,
+  button {
+    @apply cursor-pointer;
+  }
+
+  /* ========================================
+   Selection and scrollbar styles
+   ======================================== */
+  /* ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  } */
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    transition: background var(--duration-fast) ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  /* Dark-mode scrollbar */
+  @media (prefers-color-scheme: dark) {
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+/*
+Keep dropdown borders consistent with the application theme. The wildcard
+selector supports generated Reka UI trigger IDs without depending on a
+specific runtime suffix.
+*/
+div[data-reka-menubar-content],
+div[aria-labelledby*='reka-dropdown-menu-trigger-v'] {
+  border-color: var(--border);
+}
+.dark div[data-reka-menubar-content],
+.dark div[aria-labelledby*='reka-dropdown-menu-trigger-v'] {
+  border-color: var(--ring);
+}
