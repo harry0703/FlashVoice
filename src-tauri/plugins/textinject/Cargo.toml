@@ -28,4 +28,4 @@ windows = { version = "0.52", features = [
 ] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-core-graphics = "0.23"
+core-graphics = "0.25"
