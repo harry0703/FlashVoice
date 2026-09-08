@@ -3,7 +3,7 @@
   "identifier": "default",
   "description": "Minimum permissions required by the FlashVoice desktop windows",
   "windows": ["*"],
-  "platforms": ["macOS", "windows"],
+  "platforms": ["macOS", "windows", "linux"],
   "permissions": [
     "core:default",
     "core:window:default",
