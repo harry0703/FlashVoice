@@ -1,14 +1,15 @@
+use anyhow::Result;
 use futures_util::Stream;
 
 pub struct SpeakerInput {}
 
 impl SpeakerInput {
-    pub fn new(_sample_rate_override: Option<u32>) -> Self {
-        Self {}
+    pub fn new(_sample_rate_override: Option<u32>) -> Result<Self> {
+        Ok(Self {})
     }
 
-    pub fn stream(self) -> SpeakerStream {
-        SpeakerStream::new()
+    pub fn stream(self) -> Result<SpeakerStream> {
+        Ok(SpeakerStream::new())
     }
 }
 
