@@ -99,7 +99,7 @@ impl FlashVoiceWindow {
     pub fn get_min_size(&self) -> LogicalSize<f64> {
         match self {
             Self::Main => LogicalSize::new(1000.0, 700.0),
-            Self::Indicator => LogicalSize::new(280.0, 34.0),
+            Self::Indicator => LogicalSize::new(120.0, 34.0),
         }
     }
 
@@ -109,9 +109,14 @@ impl FlashVoiceWindow {
         pos: KnownPosition,
     ) -> Result<(), crate::Error> {
         if let Some(window) = self.get(app) {
-            let monitor = window
-                .current_monitor()?
-                .ok_or(crate::Error::MonitorNotFound)?;
+            let monitor = match window.current_monitor()? {
+                Some(m) => Some(m),
+                None => match window.primary_monitor()? {
+                    Some(m) => Some(m),
+                    None => window.available_monitors()?.into_iter().next(),
+                },
+            }
+            .ok_or(crate::Error::MonitorNotFound)?;
 
             let monitor_size = monitor.size();
             let window_size = window.outer_size()?;
@@ -143,9 +148,18 @@ impl FlashVoiceWindow {
     }
 
     fn position_indicator_bottom_center(&self, window: &WebviewWindow) -> Result<(), crate::Error> {
-        let monitor = window
-            .current_monitor()?
-            .ok_or(crate::Error::MonitorNotFound)?;
+        let monitor = match window.current_monitor()? {
+            Some(m) => Some(m),
+            None => match window.primary_monitor()? {
+                Some(m) => Some(m),
+                None => window.available_monitors()?.into_iter().next(),
+            },
+        };
+
+        let Some(monitor) = monitor else {
+            tracing::debug!("No monitor found when positioning indicator");
+            return Ok(());
+        };
 
         let scale_factor = monitor.scale_factor();
         let work_area = monitor.work_area();
@@ -167,7 +181,7 @@ impl FlashVoiceWindow {
             indicator_y = position.y,
             "Positioned the live transcription indicator within the monitor work area"
         );
-        window.set_position(position)?;
+        let _ = window.set_position(position);
         Ok(())
     }
 
@@ -233,19 +247,20 @@ impl FlashVoiceWindow {
                     window.center()?;
                 }
                 Self::Indicator => {
+                    let _ = window.set_size(default_size);
+                    let _ = window.set_min_size(Some(min_size));
+                    let _ = window.set_decorations(false);
+                    let _ = window.set_shadow(false);
+                    let _ = window.set_always_on_top(true);
+                    let _ = window.set_skip_taskbar(true);
+                    #[cfg(not(target_os = "linux"))]
                     window.set_resizable(false)?;
-                    window.set_size(default_size)?;
-                    window.set_min_size(Some(min_size))?;
-                    window.set_decorations(false)?;
-                    window.set_shadow(false)?;
-                    window.set_always_on_top(true)?;
-                    window.set_skip_taskbar(true)?;
                 }
             };
         }
 
         if self == &Self::Indicator {
-            self.position_indicator_bottom_center(&window)?;
+            let _ = self.position_indicator_bottom_center(&window);
         }
 
         // Skip focus for indicator to avoid stealing focus from other apps
