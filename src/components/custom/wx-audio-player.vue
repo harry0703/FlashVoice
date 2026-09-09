@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
 import { Loader2 } from '@lucide/vue';
 
 const props = withDefaults(
@@ -41,12 +41,21 @@ const loadAudio = async () => {
 watch(() => props.id, loadAudio);
 watch(
   () => props.src,
-  newVal => {
+  (newVal, oldVal) => {
+    if (oldVal && oldVal.startsWith('blob:') && oldVal !== newVal) {
+      URL.revokeObjectURL(oldVal);
+    }
     if (newVal) audioUrl.value = newVal;
   }
 );
 
 onMounted(loadAudio);
+
+onUnmounted(() => {
+  if (audioUrl.value && audioUrl.value.startsWith('blob:')) {
+    URL.revokeObjectURL(audioUrl.value);
+  }
+});
 
 function handleTimeUpdate(e: Event) {
   const audio = e.target as HTMLAudioElement;
@@ -60,6 +69,10 @@ function handleEnded() {
 function handleLoadedMetadata(e: Event) {
   const audio = e.target as HTMLAudioElement;
   emit('loadedmetadata', audio.duration);
+}
+
+function handleError(e: Event) {
+  emit('error', e);
 }
 
 defineExpose({
@@ -87,6 +100,7 @@ defineExpose({
       @play="$emit('play')"
       @pause="$emit('pause')"
       @loadedmetadata="handleLoadedMetadata"
+      @error="handleError"
     ></audio>
   </div>
 </template>
