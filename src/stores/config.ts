@@ -162,6 +162,10 @@ export const useConfigStore = defineStore('config', {
             this.shortcuts.pushTalk.keys.push('LeftWindows');
             this.shortcuts.toggleTalk.keys.push('RightAlt');
           }
+          if (appInfoStore.isLinux) {
+            this.shortcuts.pushTalk.keys.push('LeftCtrl', 'LeftShift', 'Space');
+            this.shortcuts.toggleTalk.keys.push('LeftAlt', 'Space');
+          }
           const uiLanguage = parseOsLocale(appInfoStore.os_locale);
           // Initialize the interface locale.
           this.ui_locale = uiLanguage;
