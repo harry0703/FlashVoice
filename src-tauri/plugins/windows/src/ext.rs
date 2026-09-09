@@ -239,7 +239,7 @@ impl FlashVoiceWindow {
 
                     window.set_size(default_size)?;
                     window.set_min_size(Some(min_size))?;
-                    if cfg!(target_os = "windows") {
+                    if cfg!(any(target_os = "windows", target_os = "linux")) {
                         window.set_decorations(false)?;
                         window.set_shadow(true)?;
                     }
@@ -300,6 +300,13 @@ impl FlashVoiceWindow {
                 .decorations(false)
                 .always_on_top(true)
                 .skip_taskbar(true);
+        }
+
+        #[cfg(any(target_os = "windows", target_os = "linux"))]
+        {
+            if self == &Self::Main {
+                builder = builder.decorations(false);
+            }
         }
 
         #[cfg(target_os = "macos")]

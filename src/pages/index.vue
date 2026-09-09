@@ -82,7 +82,7 @@ const handleNavClick = (pageId: UIPage) => {
     <WxAppTitlebar />
 
     <div class="flex flex-1 overflow-hidden text-primary">
-      <div class="w-[180px] flex flex-col" :class="{ 'mt-2': appInfoStore.isWindows }">
+      <div class="w-[180px] flex flex-col" :class="{ 'mt-2': appInfoStore.hasCustomTitlebar }">
         <div v-if="appInfoStore.isMac" class="flex items-center gap-2 p-3">
           <WxIconLogo :class="logoSize" />
           <div class="flex flex-col">
