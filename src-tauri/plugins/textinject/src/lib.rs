@@ -13,11 +13,15 @@ use core_graphics::event::{CGEvent, CGEventTapLocation};
 #[cfg(target_os = "macos")]
 use core_graphics::event_source::{CGEventSource, CGEventSourceStateID};
 
+#[cfg(target_os = "linux")]
+mod linux;
+
 #[tauri::command]
 #[specta::specta]
-fn type_text(text: String) -> Result<(), String> {
+fn type_text(app: tauri::AppHandle, text: String) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
+        let _ = &app;
         let mut inputs = Vec::new();
         for ch in text.encode_utf16() {
             // Key down
@@ -62,6 +66,7 @@ fn type_text(text: String) -> Result<(), String> {
 
     #[cfg(target_os = "macos")]
     {
+        let _ = &app;
         let sanitized_text = text.replace(['\n', '\r'], " ");
 
         let source = CGEventSource::new(CGEventSourceStateID::Private)
@@ -73,8 +78,14 @@ fn type_text(text: String) -> Result<(), String> {
         Ok(())
     }
 
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(target_os = "linux")]
     {
+        linux::type_text_linux(&app, &text)
+    }
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    {
+        let _ = &app;
         Err("Unsupported platform".to_string())
     }
 }

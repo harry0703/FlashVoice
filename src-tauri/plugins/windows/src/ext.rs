@@ -253,6 +253,7 @@ impl FlashVoiceWindow {
                     let _ = window.set_shadow(false);
                     let _ = window.set_always_on_top(true);
                     let _ = window.set_skip_taskbar(true);
+                    let _ = window.set_focusable(false);
                     #[cfg(not(target_os = "linux"))]
                     window.set_resizable(false)?;
                 }
