@@ -7,6 +7,9 @@ export { Debounce, Throttle } from './debounce';
 // General utilities.
 export { Helper } from './helper';
 
+// Error-message normalization for JavaScript, IPC, and SDK failures.
+export { getErrorMessage } from './error';
+
 // Toast utilities.
 export { ToastUtils } from './toast';
 

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { SttModels, type SttModel, type SttModelStatus } from '@/lib/models';
-import { FileUtils, ToastUtils } from '@/lib/utils';
+import { FileUtils, ToastUtils, getErrorMessage } from '@/lib/utils';
 import { useConfigStore } from './config';
 import { ProductInfo } from '@/lib/models/product';
 import { useI18n } from '@/lib/i18n/composable';
@@ -152,7 +152,9 @@ export const useModelStore = defineStore('model', {
       } catch (error) {
         await this.refreshModelStatuses();
         logger.error('Failed to download speech-recognition model', { error, modelFilename: model.filename });
-        ToastUtils.error(t('components.modelListItem.downloadFailed').value + ': ' + (error as Error).message);
+        const title = t('components.modelListItem.downloadFailed').value;
+        const errorMessage = getErrorMessage(error, '');
+        ToastUtils.error(errorMessage ? `${title}: ${errorMessage}` : title);
       } finally {
         status.downloading = false;
       }

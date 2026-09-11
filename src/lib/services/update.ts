@@ -1,6 +1,6 @@
 import { check, Update } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
-import { ToastUtils, createLogger } from '@/lib/utils';
+import { ToastUtils, createLogger, getErrorMessage } from '@/lib/utils';
 import type { ExternalToast } from 'vue-sonner';
 import type { Component } from 'vue';
 import { h } from 'vue';
@@ -11,10 +11,6 @@ import { I18nService } from '@/lib/i18n/service';
 import { commands as miscCommands } from '@tauri-misc';
 
 const logger = createLogger('UpdateService');
-
-function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
 
 /**
  * Update download progress.
@@ -250,7 +246,7 @@ export class UpdateService {
       logger.error('Failed to install update', { error });
 
       this.toastError(this.t('update.installFailed'), {
-        description: error instanceof Error ? error.message : this.t('update.installError'),
+        description: getErrorMessage(error, this.t('update.installError')),
         action: {
           label: this.t('update.retry'),
           onClick: () => this.installUpdate(),

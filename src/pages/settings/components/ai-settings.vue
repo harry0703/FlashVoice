@@ -17,7 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { DomUtils, ToastUtils } from '@/lib/utils';
+import { DomUtils, ToastUtils, getErrorMessage } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n/composable';
 
 const { t } = useI18n();
@@ -93,7 +93,7 @@ const handleTest = async () => {
       },
     });
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : String(error);
+    const message = getErrorMessage(error);
     ToastUtils.error(`${t('settings.ai.testFailed').value}: ${message}`);
     testResult.value = message.trim();
   } finally {

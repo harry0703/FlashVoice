@@ -6,7 +6,7 @@ import { commands as listenerCommands } from '@tauri-listener';
 import { commands as windowsCommands } from '@tauri-windows';
 import { commands as miscCommands } from '@tauri-misc';
 import { ShortcutService } from './shortcut';
-import { Helper, ToastUtils, createLogger } from '@/lib/utils';
+import { Helper, ToastUtils, createLogger, getErrorMessage } from '@/lib/utils';
 import { useAppInfoStore } from '@/stores/appinfo';
 import { useConfigStore } from '@/stores/config';
 import { useRecordingStore } from '@/stores/recording';
@@ -378,7 +378,7 @@ export class RecordingService {
         this.recordingStore.setAICorrectionProgress({
           progress: 0,
           status: 'error',
-          errorMessage: error instanceof Error ? error.message : 'Proofreading failed',
+          errorMessage: getErrorMessage(error, 'Proofreading failed'),
         });
         // Fall back to raw recognition output.
         textToInject = resultText;

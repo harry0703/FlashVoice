@@ -37,7 +37,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { FileUtils } from '@/lib/utils/file';
-import { ToastUtils } from '@/lib/utils';
+import { ToastUtils, getErrorMessage } from '@/lib/utils';
 import { TranscriptionService } from '@/lib/services/transcription';
 import { useI18n } from '@/lib/i18n/composable';
 import { createLogger } from '@/lib/utils/logger';
@@ -189,7 +189,7 @@ async function selectFile() {
     }
   } catch (error) {
     ToastUtils.error('Failed to select file', {
-      description: error instanceof Error ? error.message : 'Unknown error',
+      description: getErrorMessage(error),
     });
   }
 }
