@@ -25,7 +25,7 @@ onMounted(async () => {
       isMaximized.value = is_maximized;
     }
   });
-  isWindows.value = appInfoStore.isWindows;
+  isWindows.value = appInfoStore.hasCustomTitlebar;
 });
 
 onUnmounted(() => {
@@ -38,7 +38,7 @@ onUnmounted(() => {
 <template>
   <header data-tauri-drag-region class="flex items-center justify-between h-10 wx-titlebar z-50">
     <div data-tauri-drag-region class="flex items-center justify-between w-full px-4">
-      <div v-if="appInfoStore.isWindows" data-tauri-drag-region class="flex items-center justify-center gap-2">
+      <div v-if="appInfoStore.hasCustomTitlebar" data-tauri-drag-region class="flex items-center justify-center gap-2">
         <WxIconLogo class="w-6 h-6" />
         <div class="text-base text-primary">{{ t('product.name') }}</div>
       </div>

@@ -9,6 +9,9 @@ mod windows;
 #[cfg(target_os = "macos")]
 mod macos;
 
+#[cfg(target_os = "linux")]
+mod linux;
+
 #[derive(Clone, serde::Serialize, specta::Type, tauri_specta::Event)]
 #[serde(rename_all = "camelCase")]
 /// Platform-neutral keyboard event emitted by the native key hook.
@@ -50,6 +53,9 @@ fn start_listen(app: tauri::AppHandle) {
 
     #[cfg(target_os = "macos")]
     macos::start_hook_thread();
+
+    #[cfg(target_os = "linux")]
+    linux::start_hook_thread();
 }
 
 #[tauri::command]
@@ -67,6 +73,9 @@ fn stop_listen() {
 
     #[cfg(target_os = "macos")]
     macos::stop_hook_thread();
+
+    #[cfg(target_os = "linux")]
+    linux::stop_hook_thread();
 
     if let Ok(mut guard) = APP_HANDLE.lock() {
         *guard = None;

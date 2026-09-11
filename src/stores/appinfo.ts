@@ -40,6 +40,12 @@ export const useAppInfoStore = defineStore('appinfo', {
     isWindows: state => {
       return state.platform === 'windows';
     },
+    isLinux: state => {
+      return state.platform === 'linux';
+    },
+    hasCustomTitlebar: state => {
+      return state.platform === 'windows' || state.platform === 'linux';
+    },
     isDev: state => {
       return state.env === 'dev';
     },

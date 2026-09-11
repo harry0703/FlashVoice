@@ -175,7 +175,10 @@ pub async fn window_set_dock_visibility(
     window: FlashVoiceWindow,
     visible: bool,
 ) -> Result<(), String> {
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    let _ = (&app, &window, visible);
+
+    #[cfg(target_os = "macos")]
     let _ = &window;
 
     #[cfg(target_os = "macos")]

@@ -1,7 +1,7 @@
 import { appDataDir, join as pathJoin } from '@tauri-apps/api/path';
 import { openPath, revealItemInDir } from '@tauri-apps/plugin-opener';
 import { Channel, convertFileSrc } from '@tauri-apps/api/core';
-import { exists, readTextFile, writeTextFile, mkdir, remove, rename, stat } from '@tauri-apps/plugin-fs';
+import { exists, readFile, readTextFile, writeTextFile, mkdir, remove, rename, stat } from '@tauri-apps/plugin-fs';
 import { save, type SaveDialogOptions } from '@tauri-apps/plugin-dialog';
 import { commands as miscCommands, type DownloadProgress } from '@tauri-misc';
 import { createLogger } from './logger';
@@ -113,6 +113,21 @@ export class FileUtils {
     }
     if (!(await exists(filePath))) {
       return '';
+    }
+    // On Linux (WebKitGTK), GStreamer powers HTML5 <audio> and does not support
+    // Tauri's custom `asset://` URI scheme, causing the audio player to fail with "Error".
+    // Converting the local file into a Blob URL allows WebKitGTK to stream it from memory via appsrc.
+    const isLinux = typeof window !== 'undefined' && /linux/i.test(navigator.userAgent);
+    if (isLinux) {
+      try {
+        const bytes = await readFile(filePath);
+        const ext = this.getFileExtension(filePath);
+        const mimeType = ext === 'wav' ? 'audio/wav' : ext === 'mp3' ? 'audio/mpeg' : ext === 'm4a' ? 'audio/mp4' : 'audio/wav';
+        const blob = new Blob([bytes], { type: mimeType });
+        return URL.createObjectURL(blob);
+      } catch (error) {
+        logger.warn('Failed to create audio blob URL on Linux, falling back to convertFileSrc', { error, filePath });
+      }
     }
     return convertFileSrc(filePath);
   }

@@ -81,7 +81,7 @@ export class ShortcutService {
       // Load persisted shortcut configuration.
       this.loadConfigFromStore();
 
-      // Start the native key hook.
+      // Start the native key hook (Windows, macOS, Linux via handy-keys).
       await keyhookCommands.startListen();
 
       // Subscribe to native keyboard events.
@@ -346,7 +346,6 @@ export class ShortcutService {
     // Persist through the reactive store.
     const configStore = useConfigStore();
     configStore.shortcuts.pushTalk = { keys, block };
-    // No Rust notification is required; the frontend reads this configuration directly.
   }
 
   /**

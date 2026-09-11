@@ -209,10 +209,8 @@ impl<T: tauri::Manager<tauri::Wry>> Trayv2PluginExt<tauri::Wry> for T {
 
         #[cfg(target_os = "macos")]
         let icon = Image::from_bytes(include_bytes!("../icons/tray_macos.png"))?;
-        #[cfg(target_os = "windows")]
+        #[cfg(not(target_os = "macos"))]
         let icon = Image::from_bytes(include_bytes!("../icons/tray_windows.png"))?;
-        #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-        let icon = Image::from_bytes(include_bytes!("../icons/tray_macos.png"))?;
 
         let mut builder = TrayIconBuilder::with_id(TRAY_ID)
             .icon(icon)

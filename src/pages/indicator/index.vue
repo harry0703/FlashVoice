@@ -235,10 +235,11 @@ const cancelRecording = (event: Event) => {
 </script>
 
 <template>
-  <div data-tauri-drag-region class="flex items-center justify-center w-screen h-screen select-none">
+  <div data-tauri-drag-region class="flex items-center justify-center w-screen h-screen select-none bg-transparent">
     <div
       data-tauri-drag-region
-      class="flex items-center justify-center bg-black rounded-full border border-white/20 text-white transition-all duration-200 ease-in-out px-2 w-screen h-screen"
+      class="flex items-center justify-center bg-black rounded-full border border-white/20 text-white transition-all duration-200 ease-in-out px-2 h-[34px]"
+      :style="{ width: shouldShowLiveText ? `${WINDOW_CONFIG.EXPANDED_WIDTH}px` : `${WINDOW_CONFIG.COMPACT_WIDTH}px` }"
     >
       <div v-if="showAICorrectionStatus" class="flex items-center" :class="[shouldShowLiveText ? 'gap-2' : 'gap-1']">
         <template v-if="isAICorrecting">
